@@ -28,11 +28,12 @@ private:
     // Timer system
     std::unique_ptr<TimerSystem> timer_;
     
-    std::unique_ptr<IAudioSystem> audio_;
-    std::unique_ptr<IThemeManager> theme_;
-    std::unique_ptr<IPieceManager> pieces_;
-    std::unique_ptr<IInputManager> input_;
-    std::unique_ptr<IGameConfig> config_;
+    // Dependencias NAO pertencem ao GameState (vivem em main/globais): ponteiros sem posse.
+    IAudioSystem* audio_ = nullptr;
+    IThemeManager* theme_ = nullptr;
+    IPieceManager* pieces_ = nullptr;
+    IInputManager* input_ = nullptr;
+    IGameConfig* config_ = nullptr;
     
     void restartRound();
 

@@ -46,11 +46,11 @@ GameState::GameState()
 
 void GameState::setDependencies(AudioSystem* audio, ThemeManager* theme, PieceManager* pieces, InputManager* input, ConfigManager* config) {
     DebugLogger::info("Setting dependencies for GameState");
-    audio_ = std::unique_ptr<IAudioSystem>(audio);
-    theme_ = std::unique_ptr<IThemeManager>(theme);
-    pieces_ = std::unique_ptr<IPieceManager>(pieces);
-    input_ = std::unique_ptr<IInputManager>(input);
-    config_ = std::unique_ptr<IGameConfig>(config);
+    audio_ = audio;
+    theme_ = theme;
+    pieces_ = pieces;
+    input_ = input;
+    config_ = config;
     
     if (!audio_) DebugLogger::error("Audio dependency not set");
     if (!theme_) DebugLogger::error("Theme dependency not set");
