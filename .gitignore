@@ -47,3 +47,7 @@ desktop.ini
 # Arquivos de configuração local (opcional)
 # local.cfg
 # user.cfg
+
+# Linux build
+/dropblocks
+/build/
